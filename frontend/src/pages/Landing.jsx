@@ -10,7 +10,6 @@ import { CTASection } from "@/components/landing/CTASection";
 import { Footer } from "@/components/landing/Footer";
 
 export default function Landing() {
-  // Landing always reads on light background — but app-wide theme persists.
   useEffect(() => {
     const prev = document.documentElement.getAttribute("data-theme");
     document.documentElement.setAttribute("data-theme", "light");
