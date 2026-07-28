@@ -39,6 +39,11 @@ export default function Dashboard() {
         icon={Gauge}
         title="Couldn't load your dashboard"
         description={error.message}
+        action={
+          <Button onClick={() => window.location.reload()} className="mt-4">
+            Try Again
+          </Button>
+        }
       />
     );
   }
