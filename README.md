@@ -1,16 +1,54 @@
-# React + Vite
+# ResumeToaster
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ResumeToaster is an AI-powered resume optimization platform that helps users improve their resumes with ATS analysis, AI-generated feedback, and resume version tracking.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ATS score and resume analysis
+- AI-powered resume suggestions using Google Gemini AI
+- PDF resume upload and parsing
+- Resume version history and comparison
+- Secure JWT authentication
+- Responsive dashboard
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend:** React, Vite, Tailwind CSS, TanStack Query
 
-## Expanding the ESLint configuration
+**Backend:** Node.js, Express.js, MongoDB, Mongoose, JWT
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**AI:** Google Gemini AI
+
+## Installation
+
+```bash
+git clone <repository-url>
+cd ResumeToaster
+npm install
+```
+
+Create a `.env` file:
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+GEMINI_API_KEY=
+```
+
+Run the application:
+
+```bash
+# Backend
+npm run dev
+
+# Frontend
+npm run dev
+```
+
+## Tech Highlights
+
+- RESTful API architecture
+- AI-powered resume evaluation
+- ATS compatibility analysis
+- Resume version management
+- Modular MERN architecture
