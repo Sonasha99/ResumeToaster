@@ -35,6 +35,7 @@ const passwordSchema = z.object({
 function issueSession(res, user) {
   const token = signToken({ sub: user._id.toString() });
   res.cookie(env.cookieName, token, cookieOptions);
+  return token;
 }
 
 router.post(
@@ -57,8 +58,8 @@ router.post(
       passwordHash,
     });
 
-    issueSession(res, user);
-    res.status(201).json({ user });
+    const token = issueSession(res, user);
+    res.status(201).json({ user, token });
   })
 );
 
@@ -81,8 +82,8 @@ router.post(
       throw ApiError.unauthorized("Invalid credentials");
     }
 
-    issueSession(res, user);
-    res.json({ user });
+    const token = issueSession(res, user);
+    res.json({ user, token });
   })
 );
 
