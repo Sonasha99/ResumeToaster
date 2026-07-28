@@ -36,12 +36,25 @@ app.use(cookieParser());
 if (!env.isProd) app.use(morgan("dev"));
 
 app.use("/api/health", healthRouter);
+app.use("/health", healthRouter);
+
 app.use("/api/auth", authRouter);
+app.use("/auth", authRouter);
+
 app.use("/api/resumes", resumeRouter);
+app.use("/resumes", resumeRouter);
+
 app.use("/api/versions", versionsRouter);
+app.use("/versions", versionsRouter);
+
 app.use("/api/history", historyRouter);
+app.use("/history", historyRouter);
+
 app.use("/api/insights", insightsRouter);
+app.use("/insights", insightsRouter);
+
 app.use("/api/dashboard", dashboardRouter);
+app.use("/dashboard", dashboardRouter);
 
 app.use(notFound);
 app.use(errorHandler);

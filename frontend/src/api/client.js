@@ -1,7 +1,15 @@
 import axios from "axios";
 
+const rawBaseURL = import.meta.env.VITE_API_BASE_URL || "/api";
+
+// Auto-format baseURL so whether VITE_API_BASE_URL is 'https://xxx.onrender.com' or 'https://xxx.onrender.com/api', it always resolves to '/api'
+const formattedBaseURL =
+  rawBaseURL.startsWith("http") && !rawBaseURL.endsWith("/api")
+    ? `${rawBaseURL.replace(/\/$/, "")}/api`
+    : rawBaseURL;
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
+  baseURL: formattedBaseURL,
   withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
@@ -21,6 +29,3 @@ apiClient.interceptors.response.use(
     });
   }
 );
-
-
-
