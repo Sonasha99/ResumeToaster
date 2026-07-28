@@ -8,7 +8,7 @@ import {
   AuthPrimaryButton,
   AuthErrorBanner,
 } from "@/components/auth/AuthShell";
-import AILogo from "@/components/layout/AILogo";
+import ResumeToasterLogo from "@/components/layout/ResumeToasterLogo";
 import { useAuth } from "@/context/AuthContext";
 import { PoweredBySonasha } from "@/components/ui/PoweredBySonasha";
 
@@ -27,7 +27,7 @@ export default function Login() {
       await login(form);
       nav("/dashboard");
     } catch (e) {
-      setErr(e.message || "Login failed");
+      setErr(e.message || "Invalid credentials");
     } finally {
       setLoading(false);
     }
@@ -49,8 +49,8 @@ export default function Login() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="mb-12">
-          <AILogo size={48} />
+        <div className="mb-8">
+          <ResumeToasterLogo size={36} />
         </div>
 
         <h1 className="font-display text-[34px] font-semibold tracking-tight text-[var(--ink)] leading-[1.05]">

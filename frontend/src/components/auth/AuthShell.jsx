@@ -27,7 +27,7 @@ function BrandPanel({ headline, subhead }) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(140deg, #18271F 0%, #2F4A3A 38%, #1A2B22 72%, #0E1812 100%)",
+            "linear-gradient(140deg, #051F20 0%, #0B2B26 38%, #163832 72%, #051F20 100%)",
         }}
       />
 
@@ -36,7 +36,7 @@ function BrandPanel({ headline, subhead }) {
         className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(168,196,179,0.55) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(142,182,155,0.45) 0%, transparent 70%)",
           filter: "blur(60px)",
         }}
         animate={{
@@ -50,7 +50,7 @@ function BrandPanel({ headline, subhead }) {
         className="absolute -bottom-40 -left-32 w-[460px] h-[460px] rounded-full pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle, rgba(91,124,106,0.6) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(35,83,71,0.5) 0%, transparent 70%)",
           filter: "blur(60px)",
         }}
         animate={{
@@ -95,15 +95,8 @@ function BrandPanel({ headline, subhead }) {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="px-10 xl:px-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 border border-white/10 backdrop-blur-md">
-            <Sparkles size={12} className="text-white/80" />
-            <span className="text-[11px] tracking-wide text-white/80 uppercase font-semibold">
-              ResumeToaster
-            </span>
-          </div>
-
           <h2
-            className="font-serif text-[44px] xl:text-[60px] leading-[1.02] text-white mt-8 max-w-[540px]"
+            className="font-serif text-[44px] xl:text-[60px] leading-[1.02] text-white mt-4 max-w-[540px]"
             style={{
               fontStyle: "italic",
               fontWeight: 500,
