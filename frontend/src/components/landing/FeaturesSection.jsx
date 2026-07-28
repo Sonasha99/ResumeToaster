@@ -112,10 +112,7 @@ export function FeaturesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5, delay: (i % 3) * 0.05 }}
-            className={`group relative rounded-[22px] border border-[var(--border)] shadow-card hover:shadow-hover transition-all duration-300 overflow-hidden ${f.span || ""}`}
-            style={{
-              background: "linear-gradient(180deg, #FFFFFF 0%, #FBFBF7 100%)",
-            }}
+            className={`group relative rounded-[22px] bg-[var(--card)] border border-[var(--border)] shadow-card hover:shadow-hover transition-all duration-300 overflow-hidden ${f.span || ""}`}
           >
             {/* Top-edge gradient highlight (inset light line) */}
             <div
@@ -140,15 +137,7 @@ export function FeaturesSection() {
 
             <div className="relative p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <div
-                  className="h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-[1.06] transition-transform duration-300 text-[var(--accent-strong)]"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #EEF5EF 0%, #D9E7DD 100%)",
-                    boxShadow:
-                      "inset 0 1px 0 0 rgba(255,255,255,0.7), 0 1px 2px rgba(47,74,58,0.06)",
-                  }}
-                >
+                <div className="h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 group-hover:scale-[1.06] transition-transform duration-300 bg-[var(--accent-soft)] text-[var(--accent)]">
                   <f.icon size={17} strokeWidth={2.25} />
                 </div>
                 <div>

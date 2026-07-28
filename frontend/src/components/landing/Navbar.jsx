@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
-import AILogo from "@/components/layout/AILogo";
+import ResumeToasterLogo from "@/components/layout/ResumeToasterLogo";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: "How it works", href: "#how-it-works" },
   { label: "Dashboard", href: "#dashboard-preview" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Contact Us", href: "https://mail.google.com/mail/?view=cm&fs=1&to=contactsonasha@gmail.com", external: true },
 ];
 
 export function Navbar() {
@@ -24,35 +25,31 @@ export function Navbar() {
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-3 inset-x-0 z-50 px-3 sm:px-6"
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300">
       <div
-        style={{ maxWidth: 1240, marginLeft: "auto", marginRight: "auto" }}
         className={cn(
-          "rounded-xl md:rounded-full border transition-all duration-300",
+          "mx-auto max-w-[1240px] rounded-full transition-all duration-300",
           scrolled
-            ? "bg-[var(--surface)]/85 border-[var(--border)] backdrop-blur-xl shadow-card"
-            : "bg-[var(--surface)]/95 border-transparent backdrop-blur-md",
+            ? "bg-[var(--surface)]/90 backdrop-blur-xl border border-[var(--border)] shadow-card"
+            : "bg-[var(--surface)]/70 backdrop-blur-md border border-[var(--border)]/60"
         )}
       >
-        <div className="flex items-center justify-between gap-4 px-3 sm:px-4 py-2">
-          <Link to="/" className="flex items-center gap-2.5 pl-1">
-            <AILogo />
-            <span className="font-display text-[15px] font-semibold tracking-tight text-[var(--ink)] hidden sm:inline">
+        <div className="flex items-center justify-between gap-4 px-3 sm:px-5 py-2.5">
+          <Link to="/" className="flex items-center gap-1.5 pl-1 group">
+            <ResumeToasterLogo size={24} />
+            <span className="font-display text-[16px] font-bold tracking-tight text-[var(--ink)] transition-colors duration-200">
               ResumeToaster
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="px-3.5 py-1.5 rounded-full text-[13px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors"
+                target={l.external ? "_blank" : undefined}
+                rel={l.external ? "noopener noreferrer" : undefined}
+                className="px-4 py-1.5 rounded-full text-[13px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-all duration-200 hover:scale-[1.03]"
               >
                 {l.label}
               </a>
@@ -62,13 +59,13 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <Link
               to="/login"
-              className="hidden sm:inline-flex h-9 px-4 rounded-full text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--surface-2)] items-center transition-colors"
+              className="hidden sm:inline-flex h-9 px-4 rounded-full text-[13px] font-medium text-[var(--ink)] hover:bg-[var(--surface-2)] items-center transition-all duration-200 hover:scale-[1.02]"
             >
               Sign in
             </Link>
             <Link
               to="/register"
-              className="group inline-flex items-center gap-1.5 h-9 pl-4 pr-3.5 rounded-full bg-[var(--ink)] text-[var(--bg)] text-[13px] font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+              className="group inline-flex items-center gap-1.5 h-9 pl-4 pr-3.5 rounded-full bg-[var(--ink)] text-[var(--bg)] text-[13px] font-semibold hover:scale-[1.03] active:scale-[0.98] transition-all shadow-[0_4px_12px_rgba(5,31,32,0.15)] hover:shadow-[0_6px_16px_rgba(5,31,32,0.25)]"
             >
               Get started
               <ArrowRight
@@ -112,6 +109,6 @@ export function Navbar() {
           </motion.div>
         )}
       </div>
-    </motion.header>
+    </header>
   );
 }

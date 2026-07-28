@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 import { CommandPalette } from "./CommandPalette";
+import { PoweredBySonasha } from "@/components/ui/PoweredBySonasha";
 
 export function AppShell() {
   const location = useLocation();
@@ -49,6 +50,7 @@ export function AppShell() {
             <Outlet />
           </motion.div>
         </AnimatePresence>
+        <PoweredBySonasha className="mb-4" />
       </main>
       <CommandPalette open={paletteOpen} onClose={closePalette} />
     </div>

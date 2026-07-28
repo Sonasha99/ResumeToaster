@@ -10,6 +10,7 @@ import {
 } from "@/components/auth/AuthShell";
 import AILogo from "@/components/layout/AILogo";
 import { useAuth } from "@/context/AuthContext";
+import { PoweredBySonasha } from "@/components/ui/PoweredBySonasha";
 
 export default function Register() {
   const { register } = useAuth();

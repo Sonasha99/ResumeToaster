@@ -3,14 +3,14 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "bg-[var(--surface)] border border-[var(--border)] shadow-card transition-all duration-300",
+  "bg-[var(--card)] text-[var(--ink)] border border-[var(--border)] shadow-card transition-all duration-300",
   {
     variants: {
       variant: {
-        default: "hover:shadow-hover",
+        default: "hover:shadow-hover hover:scale-[1.01] hover:border-[var(--accent)]/30",
         accent:
-          "bg-[var(--accent-hero)] text-white border-transparent bg-[image:linear-gradient(135deg,var(--accent-hero-2)_0%,var(--accent-hero)_55%,var(--accent-hero)_100%)]",
-        flat: "",
+          "bg-gradient-to-br from-[var(--accent-hero)] to-[var(--accent-hero-2)] text-white border-transparent shadow-[0_8px_30px_rgba(5,31,32,0.3)] hover:scale-[1.01]",
+        flat: "border-transparent shadow-none hover:shadow-none",
       },
       radius: {
         md: "rounded-2xl",

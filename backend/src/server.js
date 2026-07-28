@@ -12,6 +12,11 @@ const {
 
 const healthRouter = require("./routes/health");
 const authRouter = require("./routes/auth");
+const resumeRouter = require("./routes/resume");
+const insightsRouter = require("./routes/insights");
+const versionsRouter = require("./routes/versions");
+const historyRouter = require("./routes/history");
+const dashboardRouter = require("./routes/dashboard");
 
 const app = express();
 
@@ -32,6 +37,11 @@ if (!env.isProd) app.use(morgan("dev"));
 
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/resumes", resumeRouter);
+app.use("/api/versions", versionsRouter);
+app.use("/api/history", historyRouter);
+app.use("/api/insights", insightsRouter);
+app.use("/api/dashboard", dashboardRouter);
 
 app.use(notFound);
 app.use(errorHandler);

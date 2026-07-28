@@ -8,15 +8,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[var(--ink)] text-[var(--bg)] hover:opacity-90 active:scale-[0.98]",
+          "bg-[var(--ink)] text-[var(--bg)] hover:opacity-90 active:scale-[0.98] hover:scale-[1.01] shadow-sm",
         accent:
-          "bg-[var(--accent)] text-white hover:bg-[var(--accent-strong)] active:scale-[0.98]",
+          "bg-gradient-to-r from-[var(--accent)] to-[var(--accent-strong)] text-[var(--bg)] hover:opacity-95 active:scale-[0.98] hover:scale-[1.02] shadow-[0_4px_12px_rgba(142,182,155,0.2)] hover:shadow-[0_6px_16px_rgba(142,182,155,0.3)] font-semibold",
         outline:
-          "bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--surface-2)]",
+          "bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--surface-2)] hover:scale-[1.01] active:scale-[0.98]",
         ghost:
-          "bg-transparent text-[var(--ink)] hover:bg-[var(--surface-2)]",
+          "bg-transparent text-[var(--ink)] hover:bg-[var(--surface-2)] hover:scale-[1.01] active:scale-[0.98]",
         soft:
-          "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]/80",
+          "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]/80 hover:scale-[1.01] active:scale-[0.98]",
       },
       size: {
         sm: "h-8 px-3 text-xs rounded-full",

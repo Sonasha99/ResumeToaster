@@ -57,55 +57,57 @@ export function UploadDropzone({ onUploaded, compact = false }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {!file && (
-        <div
-          {...getRootProps()}
-          className={cn(
-            "rounded-3xl border border-dashed cursor-pointer transition-all duration-200 outline-none",
-            compact ? "p-6" : "p-10",
-            isDragActive
-              ? "border-[var(--accent)] bg-[var(--accent-soft)]"
-              : "border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--accent)]/40 hover:bg-[var(--accent-soft)]/40",
-            isDragReject && "border-[var(--danger)] bg-[#F8E3E0]"
-          )}
-        >
-          <input {...getInputProps()} />
-          <div className="flex flex-col items-center text-center">
-            <motion.div
-              animate={isDragActive ? { y: -4 } : { y: 0 }}
-              className={cn(
-                "rounded-2xl flex items-center justify-center mb-3",
-                compact ? "h-10 w-10" : "h-14 w-14",
-                isDragActive
-                  ? "bg-[var(--accent)] text-white"
-                  : "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
-              )}
-            >
-              <UploadCloud size={compact ? 18 : 22} />
-            </motion.div>
-            <div className={cn("font-display font-semibold tracking-tight", compact ? "text-sm" : "text-base")}>
-              {isDragActive ? "Drop it here" : "Drop your resume PDF"}
-            </div>
-            <div className="text-xs text-[var(--ink-muted)] mt-1">
-              or click to browse · max 5 MB · PDF only
+        <div className="relative p-[1.5px] rounded-3xl overflow-hidden bg-gradient-to-r from-[var(--border)] via-[var(--accent)]/30 to-[var(--border)] hover:from-[var(--accent)]/40 hover:to-[var(--accent)]/40 transition-all duration-300 shadow-sm hover:shadow-md">
+          <div
+            {...getRootProps()}
+            className={cn(
+              "rounded-[22px] border border-transparent cursor-pointer transition-all duration-200 outline-none backdrop-blur-md",
+              compact ? "p-6" : "p-10",
+              isDragActive
+                ? "bg-[var(--accent-soft)]"
+                : "bg-[var(--surface)]/70 hover:bg-[var(--surface)]/90",
+              isDragReject && "bg-[#F8E3E0]"
+            )}
+          >
+            <input {...getInputProps()} />
+            <div className="flex flex-col items-center text-center">
+              <motion.div
+                animate={isDragActive ? { y: -4 } : { y: 0 }}
+                className={cn(
+                  "rounded-2xl flex items-center justify-center mb-3.5 transition-colors duration-200",
+                  compact ? "h-10 w-10" : "h-14 w-14",
+                  isDragActive
+                    ? "bg-[var(--accent)] text-[var(--surface)]"
+                    : "bg-[var(--accent-soft)] text-[var(--accent)]"
+                )}
+              >
+                <UploadCloud size={compact ? 20 : 26} />
+              </motion.div>
+              <div className={cn("font-display font-bold tracking-tight text-[var(--ink)]", compact ? "text-sm" : "text-base")}>
+                {isDragActive ? "Drop it here" : "Drop your resume PDF"}
+              </div>
+              <div className="text-xs text-[var(--ink-muted)] mt-1.5">
+                or click to browse · max 5 MB · PDF only
+              </div>
             </div>
           </div>
         </div>
       )}
 
       {file && (
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-[var(--accent-soft)] flex items-center justify-center text-[var(--accent-strong)] shrink-0">
-            <FileText size={16} />
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)]/70 backdrop-blur-md p-4 flex items-center gap-3 shadow-sm">
+          <div className="h-10 w-10 rounded-xl bg-[var(--accent-soft)] flex items-center justify-center text-[var(--accent)] shrink-0">
+            <FileText size={18} />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-sm font-medium truncate">{file.name}</div>
-            <div className="text-xs text-[var(--ink-muted)]">{formatBytes(file.size)}</div>
+            <div className="text-sm font-semibold text-[var(--ink)] truncate">{file.name}</div>
+            <div className="text-xs text-[var(--ink-muted)] mt-0.5">{formatBytes(file.size)}</div>
           </div>
           <button
             onClick={reset}
-            className="h-8 w-8 rounded-full hover:bg-[var(--surface-2)] flex items-center justify-center text-[var(--ink-muted)]"
+            className="h-8 w-8 rounded-full hover:bg-[var(--surface-2)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
             disabled={upload.isPending}
           >
             <X size={14} />
@@ -114,18 +116,41 @@ export function UploadDropzone({ onUploaded, compact = false }) {
       )}
 
       {file && (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           <Input
             placeholder="Resume title (optional)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            disabled={upload.isPending}
+            className="rounded-full px-5 h-11 bg-[var(--surface)]/50 focus:bg-[var(--surface)] border-[var(--border)] text-[var(--ink)]"
           />
+
+          {upload.isPending && (
+            <div className="space-y-2 py-1 px-1">
+              <div className="flex justify-between text-xs text-[var(--ink-muted)] font-medium">
+                <span className="flex items-center gap-1.5">
+                  <Loader2 size={12} className="animate-spin text-[var(--accent)]" />
+                  Analyzing elements & scoring resume…
+                </span>
+                <span className="font-semibold tabular">Parsing</span>
+              </div>
+              <div className="w-full bg-[var(--surface-2)] rounded-full h-2 overflow-hidden relative">
+                <motion.div
+                  className="bg-gradient-to-r from-[var(--accent)] to-[var(--accent-strong)] h-full rounded-full"
+                  initial={{ width: "0%" }}
+                  animate={{ width: ["0%", "30%", "72%", "96%"] }}
+                  transition={{ duration: 7, ease: "easeOut" }}
+                />
+              </div>
+            </div>
+          )}
+
           <Button
             onClick={submit}
             variant="accent"
             size="lg"
             disabled={upload.isPending}
-            className="w-full"
+            className="w-full h-11 rounded-full font-semibold shadow-sm hover:scale-[1.01] active:scale-[0.99] transition-all"
           >
             {upload.isPending ? (
               <>
@@ -140,7 +165,7 @@ export function UploadDropzone({ onUploaded, compact = false }) {
       )}
 
       {err && (
-        <div className="text-xs text-[var(--danger)] bg-[#F8E3E0] rounded-xl px-3 py-2">
+        <div className="text-xs font-medium text-[var(--danger)] bg-[#F8E3E0] rounded-2xl px-4 py-2.5 border border-[var(--danger)]/15">
           {err}
         </div>
       )}
